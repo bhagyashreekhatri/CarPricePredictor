@@ -11,7 +11,7 @@ import SwiftUI
 struct CarPricePredictionApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            CarPriceContentView()
         }
     }
 }

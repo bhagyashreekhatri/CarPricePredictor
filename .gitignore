@@ -1,0 +1,19 @@
+# Xcode
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+DerivedData/
+build/
+*.ipa
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+carenv/
+agentenv/
+venv/
+*.egg-info/
+
+# macOS
+.DS_Store
+*.swp
