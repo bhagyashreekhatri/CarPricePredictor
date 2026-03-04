@@ -17,3 +17,17 @@ venv/
 # macOS
 .DS_Store
 *.swp
+
+cat >> .gitignore <<'EOF'
+
+# Ruby / Bundler
+vendor/bundle
+.bundle
+
+# macOS
+.DS_Store
+
+# Xcode
+DerivedData/
+build/
+EOF
