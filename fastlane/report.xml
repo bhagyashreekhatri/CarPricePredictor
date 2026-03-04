@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="fastlane.lanes">
+    
+    
+    
+      
+      <testcase classname="fastlane.lanes" name="0: default_platform" time="0.000517">
+        
+      </testcase>
+    
+      
+      <testcase classname="fastlane.lanes" name="1: shell command" time="1.755847">
+        
+      </testcase>
+    
+      
+      <testcase classname="fastlane.lanes" name="2:          xcodebuild         -project &quot;/Users/shana/Desktop/CarPricePrediction/CarPricePrediction.xcodeproj&quot;         -scheme &quot;CarPricePrediction&quot;         -sdk iphonesimulator         -destination &apos;platform=iOS Simulator,name=iPhone 17 Pro,OS=latest&apos;         clean build       " time="12.883243">
+        
+      </testcase>
+    
+  </testsuite>
+</testsuites>

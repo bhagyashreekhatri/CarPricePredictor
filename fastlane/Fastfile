@@ -1,0 +1,52 @@
+default_platform(:ios)
+
+platform :ios do
+  desc "CI: simulator build (no signing, no archive). Auto-picks an available simulator."
+  lane :ci do
+    scheme  = ENV.fetch("SCHEME")
+    project = ENV.fetch("PROJECT")
+
+    repo_root    = File.expand_path("..", __dir__)
+    project_path = File.expand_path(project, repo_root)
+
+    # Prefer env vars, else pick first available iPhone simulator name + OS
+    device = ENV["TEST_DEVICE"]
+    os     = ENV["TEST_OS"]
+
+    if device.to_s.strip.empty? || os.to_s.strip.empty?
+      sims = sh("xcrun simctl list devices available", log: false)
+
+      # pick first iPhone line like: "iPhone 17 (UUID) (Booted) (available) - iOS 26.2"
+      line = sims.lines.find { |l| l.strip.start_with?("iPhone") && l.include?("available") } ||
+             sims.lines.find { |l| l.strip.start_with?("iPhone") }
+
+      UI.user_error!("No iPhone simulators found. Install a simulator runtime in Xcode.") if line.nil?
+
+      # Extract name and OS version
+      # Name is before first '('
+      device ||= line.split("(").first.strip
+
+      # OS appears like "iOS 26.2" somewhere above in headers; easiest is use "latest" if runtime supports it.
+      # But your xcodebuild complained about latest with iPhone 15 because name mismatch.
+      # We'll default OS to 'latest' unless provided.
+      os ||= "latest"
+
+      UI.message("Auto-picked simulator: #{device}, OS: #{os}")
+    end
+
+    UI.message("Repo root: #{repo_root}")
+    UI.message("Project path: #{project_path}")
+    UI.message("Scheme: #{scheme}")
+
+    Dir.chdir(repo_root) do
+      sh(%Q(
+        xcodebuild
+        -project "#{project_path}"
+        -scheme "#{scheme}"
+        -sdk iphonesimulator
+        -destination 'platform=iOS Simulator,name=#{device},OS=#{os}'
+        clean build
+      ).gsub("\n", " "))
+    end
+  end
+end
